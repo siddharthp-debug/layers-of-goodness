@@ -4,7 +4,103 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Layers of Goodness | Cake Studio</title>
 <style>
+:root{--pink:#ff5c91;--yellow:#ffd45c;--purple:#77<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layers of Goodness | Cake Studio</title>
+<style>
 :root{--pink:#ff5c91;--yellow:#ffd45c;--purple:#7755c8;--ink:#30243b;--cream:#fffaf2;--mint:#c9f3df}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(115deg,#ffdfeb,#fff0b9);padding:18px 5%;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 14px #56304a18}
+.brand{font-weight:950;font-size:1.3rem;line-height:1.05}.brand span{display:block;font-size:.72rem;font-weight:650;letter-spacing:2px;color:#805d9c;margin-top:5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:0;border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--purple);color:white}button.secondary{background:white;color:var(--ink);border:1px solid #eadfed}button.pink{background:var(--pink)}button:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:55px 6% 42px;background:radial-gradient(circle at 80% 20%,#fff 0 8%,transparent 8.5%),linear-gradient(120deg,#ffe1ec,#fff1bd);display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:20px}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:.98;margin:12px 0}.hero p{font-size:1.1rem;max-width:560px}.hero-art{font-size:clamp(7rem,18vw,13rem);text-align:center;filter:drop-shadow(0 15px 12px #a45b6c30)}
+.pill{display:inline-block;background:white;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:850;color:#8b4381}
+section{padding:34px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}h2{font-size:2rem;margin:0 0 8px}.muted{color:#756b7c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+.card{background:white;border-radius:22px;padding:15px;box-shadow:0 8px 25px #4b2c5010;border:1px solid #f1e7ef}.cakepic{height:150px;border-radius:16px;background:linear-gradient(135deg,#ffe0eb,#fff0b5);display:grid;place-items:center;font-size:5rem}.card h3{margin:12px 0 4px}.price{font-weight:950;color:#8a4fc0;font-size:1.1rem}.card p{min-height:38px;color:#756b7c;font-size:.9rem}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.panel{background:white;border:1px solid #f0e5ef;border-radius:22px;padding:20px;box-shadow:0 8px 25px #4b2c500b}
+label{display:block;font-weight:750;font-size:.9rem;margin:12px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid #dfd3e2;border-radius:12px;font:inherit;background:#fff}textarea{min-height:80px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #eadfeb}.total{font-size:1.3rem;font-weight:950}
+.notice{background:#fff5d5;border-radius:14px;padding:12px;font-size:.88rem;color:#68532b;margin-top:12px}
+footer{text-align:center;padding:30px;background:#35263e;color:white}
+.hidden{display:none!important}.admin{background:#f5efff}.tag{background:var(--mint);padding:4px 9px;border-radius:99px;font-size:.75rem;font-weight:800}
+.order{border:1px solid #eee2f0;padding:12px;border-radius:14px;margin:10px 0}
+@media(max-width:750px){.hero,.layout{grid-template-columns:1fr}.hero-art{font-size:7rem}.row{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">🍰 Layers of Goodness <span>BAKED WITH A LITTLE EXTRA JOY</span></div>
+<nav><button class="secondary" onclick="go('menu')">Our cakes</button><button class="secondary" onclick="go('order')">Custom order</button><button class="pink" onclick="go('order')">🛒 Order now</button><button class="secondary" onclick="go('admin')">Admin</button><a class="btn" style="text-decoration:none;background:#16834a" href="https://wa.me/919348769669" target="_blank" rel="noopener">WhatsApp us</a></nav></header>
+<div id="shop">
+<div class="hero"><div><span class="pill">Borigumma, Koraput • Shop pickup</span><h1>Good days are<br>cake days. 🎉</h1><p>Dream it, pick your flavour, make it yours. We’ll bake the happy part!</p><button class="pink" onclick="go('menu')">Find your cake →</button></div><div class="hero-art">🎂</div></div>
+<section id="menu"><div class="section-head"><div><span class="pill">THE YUMMY LINE-UP</span><h2>Pick your happiness</h2><div class="muted">Prices below are sample prices. Update them in Admin before accepting real orders.</div></div></div><div class="grid" id="products"></div></section>
+<section id="order"><div class="section-head"><div><span class="pill">MADE JUST FOR YOU</span><h2>Build your cake order</h2><div class="muted">Choose a cake, add the little extras, and tell us when you’ll collect it.</div></div></div>
+<div class="layout"><div class="panel"><form id="orderForm">
+<label>Your name *</label><input id="customer" required placeholder="Name">
+<div class="row"><div><label>Mobile number *</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit mobile number"></div><div><label>Pickup date *</label><input id="date" required type="date"></div></div>
+<label>Choose a cake *</label><select id="cake"></select>
+<div class="row"><div><label>Weight</label><select id="weight"><option value="0.5">500 g</option><option value="1" selected>1 kg</option><option value="2">2 kg</option><option value="3">3 kg</option></select></div><div><label>Flavour</label><select id="flavour"><option>Chocolate</option><option>Vanilla</option><option>Black Forest</option><option>Butterscotch</option><option>Red Velvet</option><option>Custom (confirm with shop)</option></select></div></div>
+<div class="row"><div><label>Egg preference</label><select id="egg"><option>Egg</option><option>Eggless</option></select></div><div><label>Shape</label><select id="shape"><option>Round</option><option>Square</option><option>Heart</option><option>As discussed</option></select></div></div>
+<label>Message on cake</label><input id="message" maxlength="45" placeholder="Happy Birthday, ...">
+<label>Custom design instructions</label><textarea id="custom" placeholder="Colours, theme, name, design details..."></textarea>
+<label>Upload reference photo (optional)</label><input id="photo" type="file" accept="image/*">
+<label>Extra items</label><div id="extras"></div>
+<div class="row"><div><label>Coupon code</label><input id="coupon" placeholder="Try FIRST10"></div><div style="display:flex;align-items:end"><button type="button" class="secondary" onclick="applyCoupon()">Apply coupon</button></div></div>
+<label>Payment method</label><select id="payment"><option value="Online payment (gateway setup required)">Online payment</option><option value="Cash at pickup">Cash at pickup</option></select>
+<div class="notice">📍 Pickup only: Layers of Goodness, Bhudan Colony, Borigumma, Koraput, Odisha.<br>📲 WhatsApp orders: <a href="https://wa.me/919348769669" target="_blank" rel="noopener">+91 93487 69669</a></div>
+<div style="margin-top:18px"><button class="pink" type="submit">Place demo order</button></div>
+</form></div>
+<div class="panel"><h2>Your sweet bill</h2><div id="bill"></div><div class="notice">This is a demo checkout. No money is collected and no real SMS is sent until payment and SMS services are connected.</div></div></div>
+</section></div>
+<section id="admin" class="admin hidden"><div class="section-head"><div><span class="pill">SHOP OWNER AREA</span><h2>Admin dashboard</h2><div class="muted">Demo access only. Add a secure login before publishing.</div></div><button class="secondary" onclick="go('menu')">Back to shop</button></div>
+<div class="layout"><div class="panel"><h3>Orders received on this browser</h3><div id="orders"></div><button class="secondary" onclick="exportOrders()">Export orders CSV</button></div><div class="panel"><h3>Update sample cake prices</h3><div id="priceEditor"></div><button onclick="savePrices()">Save prices</button><h3 style="margin-top:22px">Coupon codes</h3><p>FIRST10 – 10% off (demo). Add real coupon rules in the production backend.</p></div></div>
+</section>
+<footer>🍰 Layers of Goodness · Bhudan Colony, Borigumma, Koraput, Odisha<br><small>Made with love, flour and frosting.</small></footer>
+<script>
+const defaults=[{id:1,name:"Chocolate Dream",price:700,desc:"Rich, soft and wonderfully chocolatey.",emoji:"🍫"},{id:2,name:"Classic Vanilla",price:600,desc:"Light, fluffy and always a favourite.",emoji:"🍰"},{id:3,name:"Black Forest",price:750,desc:"Chocolate, cream and cherry goodness.",emoji:"🍒"},{id:4,name:"Butterscotch Crunch",price:700,desc:"Creamy caramel with a little crunch.",emoji:"🧁"},{id:5,name:"Red Velvet",price:850,desc:"A pretty cake for extra-special days.",emoji:"❤️"},{id:6,name:"Photo / Custom Cake",price:950,desc:"Your idea, our frosting magic. Final quote may vary.",emoji:"🎨"}];
+const extraItems=[{name:"Candles",price:30},{name:"Birthday topper",price:80},{name:"Chocolates",price:100},{name:"Greeting card",price:40},{name:"Balloons",price:60}];
+let products=JSON.parse(localStorage.getItem("log_products")||"null")||defaults;
+let discount=0,orders=JSON.parse(localStorage.getItem("log_orders")||"[]");
+const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+function renderProducts(){document.getElementById("products").innerHTML=products.map(p=>`<div class="card"><div class="cakepic">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${money(p.price)} <small class="muted">/ kg</small></div><button style="margin-top:12px" onclick="selectCake(${p.id})">Choose this cake</button></div>`).join("");document.getElementById("cake").innerHTML=products.map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}/kg</option>`).join("");}
+function renderExtras(){document.getElementById("extras").innerHTML=extraItems.map((e,i)=>`<label style="font-weight:500"><input style="width:auto" type="checkbox" class="extra" data-i="${i}" onchange="updateBill()"> ${e.name} (+${money(e.price)})</label>`).join("");}
+function totals(){let p=products.find(x=>x.id==document.getElementById("cake").value)||products[0];let w=+document.getElementById("weight").value;let cake=p.price*w;let ex=[...document.querySelectorAll(".extra:checked")].reduce((s,x)=>s+extraItems[+x.dataset.i].price,0);let sub=cake+ex;let off=discount?sub*discount:0;return {p,w,cake,ex,sub,off,total:sub-off};}
+function updateBill(){let t=totals();document.getElementById("bill").innerHTML=`<div class="line"><span>${t.p.name} × ${t.w} kg</span><b>${money(t.cake)}</b></div><div class="line"><span>Extra items</span><b>${money(t.ex)}</b></div><div class="line"><span>Subtotal</span><b>${money(t.sub)}</b></div><div class="line"><span>Discount</span><b>−${money(t.off)}</b></div><div class="line total"><span>Total</span><span>${money(t.total)}</span></div>`;}
+function applyCoupon(){let c=document.getElementById("coupon").value.trim().toUpperCase();if(c==="FIRST10"){discount=.10;alert("Coupon applied: 10% off!");}else{discount=0;alert("Coupon not recognised in this demo.");}updateBill();}
+function selectCake(id){document.getElementById("cake").value=id;updateBill();go("order");}
+function go(id){document.getElementById("shop").classList.toggle("hidden",id==="admin");document.getElementById("admin").classList.toggle("hidden",id!=="admin");if(id==="menu")document.getElementById("menu").scrollIntoView({behavior:"smooth"});if(id==="order")document.getElementById("order").scrollIntoView({behavior:"smooth"});if(id==="admin")renderAdmin();}
+["cake","weight"].forEach(id=>document.getElementById(id).addEventListener("change",updateBill));
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();let t=totals();let date=document.getElementById("date").value;if(date<new Date().toISOString().slice(0,10)){alert("Please select today or a future pickup date.");return;}let file=document.getElementById("photo").files[0];let order={id:"LOG"+Date.now().toString().slice(-7),customer:customer.value,phone:phone.value,date,product:t.p.name,weight:t.w,flavour:flavour.value,egg:egg.value,shape:shape.value,message:message.value,custom:custom.value,photoName:file?file.name:"",extras:[...document.querySelectorAll(".extra:checked")].map(x=>extraItems[+x.dataset.i].name),total:t.total,payment:payment.value,status:"Received (demo)",created:new Date().toLocaleString()};orders.unshift(order);localStorage.setItem("log_orders",JSON.stringify(orders));
+let waText = [
+"🍰 *NEW CAKE ORDER — LAYERS OF GOODNESS*",
+"Order ID: "+order.id,
+"Customer: "+order.customer,
+"Mobile: "+order.phone,
+"Pickup date: "+order.date,
+"Cake: "+order.product,
+"Weight: "+order.weight+" kg",
+"Flavour: "+order.flavour,
+"Preference: "+order.egg,
+"Shape: "+order.shape,
+"Cake message: "+(order.message||"Not specified"),
+"Custom design: "+(order.custom||"Not specified"),
+"Extra items: "+((order.extras||[]).join(", ")||"None"),
+"Total: ₹"+Math.round(order.total),
+"Payment: "+order.payment,
+"Pickup: Bhudan Colony, Borigumma, Koraput, Odisha",
+"Reference photo selected: "+(order.photoName||"No")
+].join("\\n");
+alert("Your order is ready. WhatsApp will open with the order details. Please tap Send to submit it to the shop. If you selected a reference photo, attach it separately in WhatsApp.");
+window.open("https://wa.me/919348769669?text="+encodeURIComponent(waText),"_blank");
+e.target.reset();discount=0;updateBill();});
+function renderAdmin(){document.getElementById("orders").innerHTML=orders.length?orders.map(o=>`<div class="order"><b>${o.id}</b> <span class="tag">${o.status}</span><p>${o.customer} · ${o.phone}<br>${o.product} · ${o.weight} kg · ${o.flavour}<br>Pickup: ${o.date}<br>Extras: ${(o.extras||[]).join(", ")||"None"}<br><b>${money(o.total)}</b> · ${o.payment}</p>${o.custom?`<small>Custom: ${o.custom}</small>`:""}${o.photoName?`<br><small>Reference file selected: ${o.photoName} (not uploaded in demo)</small>`:""}</div>`).join(""):"No orders yet.";document.getElementById("priceEditor").innerHTML=products.map(p=>`<label>${p.name} (₹/kg)</label><input type="number" min="1" id="price${p.id}" value="${p.price}">`).join("");}
+function savePrices(){products=products.map(p=>({...p,price:+document.getElementById("price"+p.id).value||p.price}));localStorage.setItem("log_products",JSON.stringify(products));renderProducts();updateBill();alert("Demo prices saved in this browser.");}
+function exportOrders(){let rows=[["Order ID","Customer","Phone","Pickup date","Cake","Weight kg","Flavour","Extras","Total","Payment","Status"],...orders.map(o=>[o.id,o.customer,o.phone,o.date,o.product,o.weight,o.flavour,(o.extras||[]).join("; "),o.total,o.payment,o.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="layers-of-goodness-orders.csv";a.click();}
+renderProducts();renderExtras();document.getElementById("date").min=new Date().toISOString().slice(0,10);updateBill();
+</script></body></html>55c8;--ink:#30243b;--cream:#fffaf2;--mint:#c9f3df}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--cream);color:var(--ink)}
 header{background:linear-gradient(115deg,#ffdfeb,#fff0b9);padding:18px 5%;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 2px 14px #56304a18}
 .brand{font-weight:950;font-size:1.3rem;line-height:1.05}.brand span{display:block;font-size:.72rem;font-weight:650;letter-spacing:2px;color:#805d9c;margin-top:5px}
