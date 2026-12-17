@@ -1,489 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Layers of Goodness | Cake Studio</title>
-<meta name="description" content="Layers of Goodness - Homemade cakes, custom cakes and sweet treats in Borigumma, Koraput.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Layers of Goodness — handcrafted cakes for life's sweetest moments.">
+<title>Layers of Goodness | Cakes & Sweet Moments</title>
 <style>
-:root {
-  --pink: #f5b8c9;
-  --cream: #fff9f0;
-  --brown: #59352e;
-  --dark: #30201d;
-  --gold: #d5a45b;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--dark);
-  background: var(--cream);
-}
-
-header {
-  background: rgba(255,249,240,.96);
-  padding: 18px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 12px #00000012;
-}
-
-.logo {
-  font-family: Georgia, serif;
-  color: var(--brown);
-  font-size: 25px;
-  font-weight: bold;
-}
-
-.logo span {
-  display: block;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #a36b62;
-  margin-top: 5px;
-}
-
-nav {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-nav a {
-  color: var(--brown);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--brown);
-  color: white;
-  padding: 13px 23px;
-  border-radius: 30px;
-  text-decoration: none;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.btn:hover { background: #815348; }
-
-.hero {
-  min-height: 510px;
-  padding: 70px 7%;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, #fff6ed 15%, #fff6eddd 48%, #fff6ed33),
-    url("https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1600")
-    center/cover;
-}
-
-.hero-content { max-width: 540px; }
-
-.eyebrow {
-  color: #a36b62;
-  font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(42px, 7vw, 68px);
-  line-height: 1.08;
-  color: var(--brown);
-  margin: 15px 0;
-}
-
-.hero p {
-  font-size: 17px;
-  line-height: 1.8;
-  color: #70554d;
-}
-
-section { padding: 65px 7%; }
-
-.section-title {
-  text-align: center;
-  margin-bottom: 35px;
-}
-
-.section-title h2 {
-  font-family: Georgia, serif;
-  color: var(--brown);
-  font-size: 36px;
-  margin: 10px 0;
-}
-
-.section-title p { color: #806b63; }
-
-.cake-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 25px;
-}
-
-.cake-card {
-  background: white;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 6px 25px #59352e12;
-  transition: transform .2s;
-}
-
-.cake-card:hover { transform: translateY(-5px); }
-
-.cake-card img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-}
-
-.cake-info { padding: 20px; }
-
-.cake-info h3 {
-  color: var(--brown);
-  font-family: Georgia, serif;
-  font-size: 22px;
-  margin: 0 0 10px;
-}
-
-.cake-info p {
-  color: #806b63;
-  line-height: 1.6;
-  min-height: 48px;
-}
-
-.price {
-  font-weight: bold;
-  font-size: 19px;
-  color: #a36b62;
-  margin: 14px 0;
-}
-
-.custom {
-  background: #f8e4e5;
-  text-align: center;
-}
-
-.custom h2 {
-  font-family: Georgia, serif;
-  color: var(--brown);
-  font-size: 35px;
-}
-
-.order-section {
-  background: white;
-}
-
-.order-form {
-  max-width: 700px;
-  margin: auto;
-  background: var(--cream);
-  padding: 30px;
-  border-radius: 20px;
-}
-
-.order-form label {
-  display: block;
-  font-weight: bold;
-  color: var(--brown);
-  margin: 15px 0 7px;
-}
-
-.order-form input,
-.order-form select,
-.order-form textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #e6cfc6;
-  border-radius: 9px;
-  background: white;
-  font-size: 15px;
-}
-
-.order-form textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-.order-form button {
-  width: 100%;
-  margin-top: 22px;
-  font-size: 16px;
-}
-
-.contact {
-  text-align: center;
-  background: #f5e7dc;
-  color: var(--brown);
-}
-
-.contact h2 {
-  font-family: Georgia, serif;
-  font-size: 32px;
-}
-
-footer {
-  background: var(--brown);
-  color: white;
-  padding: 30px 7%;
-  text-align: center;
-  line-height: 1.8;
-}
-
-footer a { color: #ffd8bc; }
-
-.whatsapp-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  background: #25d366;
-  color: white;
-  text-decoration: none;
-  padding: 15px 20px;
-  border-radius: 40px;
-  font-weight: bold;
-  z-index: 20;
-  box-shadow: 0 4px 15px #0003;
-}
-
-@media(max-width:600px) {
-  header { justify-content: center; text-align: center; }
-  nav { justify-content: center; gap: 12px; }
-  .hero { min-height: 440px; padding: 55px 7%; }
-  section { padding: 48px 6%; }
-  .order-form { padding: 20px; }
-}
+:root{--ink:#34231f;--muted:#806d65;--cream:#fbf7f1;--paper:#fffdf9;--rose:#ead2ca;--clay:#a85f4b;--line:#eadfd6;--green:#405d4b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.topline{background:var(--ink);color:#fff;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:1.5px}
+header{position:sticky;top:0;z-index:20;background:#fbf7f1ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1220px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:.4px;font-weight:bold;white-space:nowrap}.brand small{display:block;font:9px Arial;letter-spacing:3px;color:var(--clay);text-align:center;margin-top:5px}
+.links{display:flex;gap:26px;align-items:center;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}.links a:hover{color:var(--clay)}
+.nav-cta,.button{background:var(--ink);color:white;padding:13px 21px;border:1px solid var(--ink);display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+.nav-cta:hover,.button:hover{background:var(--clay);border-color:var(--clay)}
+.hero{max-width:1440px;margin:auto;min-height:590px;display:grid;grid-template-columns:43% 57%;background:#efe5dc}
+.hero-copy{padding:85px clamp(25px,7vw,100px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.kicker{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--clay);font-weight:bold}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:normal}
+h1{font-size:clamp(43px,5.4vw,76px);line-height:1.02;margin:20px 0;color:var(--ink)}
+.hero-copy p{color:var(--muted);font:15px/1.9 Georgia,serif;max-width:390px;margin:0 0 28px}
+.hero-image{min-height:590px;background:linear-gradient(0deg,#00000008,#00000008),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1500&q=85') center/cover}
+.section{max-width:1220px;margin:auto;padding:82px 24px}
+.section-head{text-align:center;margin:0 auto 38px;max-width:650px}.section-head h2{font-size:clamp(32px,4vw,47px);margin:12px 0}.section-head p{color:var(--muted);font:14px/1.8 Georgia,serif}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.category{position:relative;min-height:270px;overflow:hidden;background:#e8d9cf}
+.category img{width:100%;height:270px;object-fit:cover;display:block;transition:transform .5s}.category:hover img{transform:scale(1.05)}
+.category span{position:absolute;bottom:0;left:0;right:0;padding:38px 15px 18px;color:white;text-align:center;font:22px Georgia,serif;background:linear-gradient(transparent,#0009)}
+.intro-band{background:#efe5dc;text-align:center;padding:65px 20px}.intro-band h2{font-size:38px;margin:12px 0}.intro-band p{color:var(--muted);font:14px/1.8 Georgia,serif}
+.menu-wrap{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.menu-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 30px}
+.tab{padding:12px 20px;background:transparent;border:1px solid var(--line);color:var(--ink);font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}
+.price-item{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.price-item strong{font-weight:600;color:var(--clay);white-space:nowrap}
+.specials{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.special{background:#f1e7df;padding:32px 20px;text-align:center}.special h3{font-size:25px;margin:0 0 10px}.special strong{font-size:19px;color:var(--clay)}
+.order-area{background:#efe5dc}.order-card{max-width:790px;margin:auto;background:var(--paper);padding:clamp(22px,5vw,48px);border:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{margin-bottom:16px}.field.full{grid-column:1/-1}
+label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;color:var(--muted)}
+input,select,textarea{width:100%;padding:14px;border:1px solid #ded2c8;background:white;color:var(--ink);border-radius:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--clay)}textarea{min-height:90px;resize:vertical}
+.checks{display:flex;gap:20px;flex-wrap:wrap}.check{display:flex;align-items:center;gap:9px;font-size:13px}.check input{width:auto}
+.summary{background:#f5eee8;padding:20px;margin:20px 0}.sumrow{display:flex;justify-content:space-between;padding:7px 0;font-size:13px;gap:15px}.sumrow.total{border-top:1px solid #d9c9be;margin-top:8px;padding-top:15px;font-size:18px;font-weight:bold}
+.hint{font-size:12px;line-height:1.6;color:var(--muted)}
+.submit{width:100%;padding:17px;background:var(--green);border:0;color:white;letter-spacing:1.4px;text-transform:uppercase;font-size:12px;cursor:pointer}.submit:hover{background:#2e4939}
+.contact{text-align:center;padding:65px 20px;background:var(--ink);color:#fff}.contact p{color:#e0d2c9;font:14px/1.9 Georgia,serif}.contact .button{background:transparent;border-color:#d8b5a8}
+footer{padding:25px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:1px}
+.wa-float{position:fixed;right:18px;bottom:18px;background:#218c54;color:white;padding:14px 18px;border-radius:30px;z-index:30;font-size:12px;box-shadow:0 4px 16px #0002}
+@media(max-width:800px){.links{gap:12px;font-size:10px}.nav{padding:14px}.hero{grid-template-columns:1fr}.hero-copy{padding:58px 28px}.hero-image{min-height:330px}.categories{grid-template-columns:repeat(2,1fr)}.category,.category img{min-height:210px;height:210px}.price-grid{grid-template-columns:repeat(2,1fr);gap:0 18px}.specials{grid-template-columns:1fr}}
+@media(max-width:520px){.brand{font-size:20px}.links a:not(:last-child){display:none}.nav-cta{padding:11px 13px}.hero-image{min-height:260px}.section{padding:58px 18px}.price-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.categories{gap:10px}.category,.category img{height:170px;min-height:170px}.category span{font-size:18px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">
-    🍰 Layers of Goodness
-    <span>BAKED WITH A LITTLE EXTRA JOY</span>
-  </div>
-  <nav>
-    <a href="#cakes">Our Cakes</a>
-    <a href="#custom">Custom Order</a>
-    <a href="#order">Order Now</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main>
+<div class="topline">HANDCRAFTED WITH LOVE · ORDERS & ENQUIRIES ON WHATSAPP</div>
+<header><div class="nav">
+  <a class="brand" href="#">Layers of Goodness<small>BAKED WITH A LITTLE EXTRA JOY</small></a>
+  <nav class="links"><a href="#home">Home</a><a href="#collections">Collections</a><a href="#menu">Menu & Prices</a><a href="#order">Order</a></nav>
+  <a class="nav-cta" href="#order">Order a Cake</a>
+</div></header>
+<main id="home">
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">HOMEMADE WITH LOVE ❤️</div>
-    <h1>Good days are cake days.</h1>
-    <p>
-      Dream it, pick your flavour, make it yours.
-      We'll bake the happy part!
-    </p>
-    <a class="btn" href="#cakes">Explore Our Cakes →</a>
+  <div class="hero-copy"><div class="kicker">A little sweetness goes a long way</div>
+    <h1>Made for moments worth celebrating.</h1>
+    <p>Beautifully crafted cakes, thoughtful details and delicious flavours — made to make your special moments even sweeter.</p>
+    <a class="button" href="#collections">Discover our cakes</a>
+  </div>
+  <div class="hero-image" role="img" aria-label="Decorated celebration cake"></div>
+</section>
+
+<section class="section" id="collections">
+  <div class="section-head"><div class="kicker">Explore the collection</div><h2>A cake for every kind of celebration</h2><p>From timeless favourites to indulgent signature flavours, find something made for your moment.</p></div>
+  <div class="categories">
+    <a class="category" href="#menu"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Chocolate cake"><span>Chocolate Classics</span></a>
+    <a class="category" href="#menu"><img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=700&q=80" alt="Celebration cake"><span>Celebration Cakes</span></a>
+    <a class="category" href="#menu"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="Fruit cake"><span>Fresh & Fruity</span></a>
+    <a class="category" href="#special"><img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=700&q=80" alt="Small decorated cake"><span>Bento & Mini Cakes</span></a>
   </div>
 </section>
 
-<section id="cakes">
-  <div class="section-title">
-    <div class="eyebrow">THE YUMMY LINE-UP</div>
-    <h2>Pick Your Happiness</h2>
-    <p>Freshly baked happiness for every celebration.</p>
-  </div>
+<div class="intro-band"><div class="kicker">The Layers experience</div><h2>Thoughtfully baked. Happily shared.</h2><p>Choose your flavour, add a personal touch, and let us help celebrate your special day.</p></div>
 
-  <div class="cake-grid">
+<div class="menu-wrap" id="menu"><section class="section">
+  <div class="section-head"><div class="kicker">Our menu</div><h2>Find your favourite flavour</h2><p>Prices are shown in Indian Rupees. Select a size to explore the menu.</p></div>
+  <div class="hint" id="menuStatus" style="text-align:center;margin-bottom:20px">Loading our menu…</div>
+  <div class="price-grid" id="priceGrid"></div>
+</section></div>
 
-    <div class="cake-card">
-      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
-      <div class="cake-info">
-        <h3>Chocolate Dream</h3>
-        <p>Rich, soft and wonderfully chocolatey.</p>
-        <div class="price">₹700 / kg</div>
-        <button class="btn" onclick="chooseCake('Chocolate Dream')">Choose This Cake</button>
-      </div>
+<section class="section" id="special"><div class="section-head"><div class="kicker">Little celebrations</div><h2>Bento & Mini Cakes</h2><p>Small in size, big on sweetness.</p></div>
+<div class="specials" id="specialGrid"></div></section>
+
+<div class="order-area" id="order"><section class="section">
+  <div class="section-head"><div class="kicker">Make it yours</div><h2>Order your cake</h2><p>Share your details below. Your order summary will open in WhatsApp for confirmation.</p></div>
+  <form class="order-card" id="cakeOrder">
+    <div class="form-grid">
+      <div class="field"><label for="customer">Your name *</label><input id="customer" required placeholder="Name"></div>
+      <div class="field"><label for="phone">Mobile number *</label><input id="phone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit number"></div>
+      <div class="field"><label for="category">Product category *</label><select id="category" required><option value="">Choose category</option></select></div>
+      <div class="field"><label for="cake">Product / size *</label><select id="cake" required disabled><option value="">Choose category first</option></select></div>
+      <div class="field"><label for="quantity">Quantity *</label><input id="quantity" type="number" min="1" max="20" value="1" required></div>
+      <div class="field"><label for="date">Required date *</label><input id="date" type="date" required></div>
+      <div class="field full"><label>Optional add-ons</label><div class="checks"><label class="check"><input type="checkbox" id="candle"> Birthday candle — ₹20</label><label class="check"><input type="checkbox" id="tag"> Birthday tag — ₹30</label></div></div>
+      <div class="field full"><label for="decoration">Other decoration requirements</label><textarea id="decoration" placeholder="Custom topper, flowers, special decoration, etc."></textarea><div class="hint">Additional decoration charges will be confirmed on WhatsApp and are not included in the displayed total.</div></div>
+      <div class="field full"><label for="message">Message on cake / instructions</label><textarea id="message" placeholder="What would you like written on the cake?"></textarea></div>
     </div>
-
-    <div class="cake-card">
-      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700" alt="Vanilla cake">
-      <div class="cake-info">
-        <h3>Classic Vanilla</h3>
-        <p>Soft vanilla goodness for every occasion.</p>
-        <div class="price">Price on request</div>
-        <button class="btn" onclick="chooseCake('Classic Vanilla')">Choose This Cake</button>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700" alt="Strawberry cake">
-      <div class="cake-info">
-        <h3>Strawberry Bliss</h3>
-        <p>A delightful fruity treat with a creamy finish.</p>
-        <div class="price">Price on request</div>
-        <button class="btn" onclick="chooseCake('Strawberry Bliss')">Choose This Cake</button>
-      </div>
-    </div>
-
-    <div class="cake-card">
-      <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=700" alt="Celebration cake">
-      <div class="cake-info">
-        <h3>Celebration Cake</h3>
-        <p>Make birthdays and special moments memorable.</p>
-        <div class="price">Custom pricing</div>
-        <button class="btn" onclick="chooseCake('Celebration Cake')">Choose This Cake</button>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section class="custom" id="custom">
-  <div class="eyebrow">MADE JUST FOR YOU</div>
-  <h2>Your Dream Cake, Our Creation</h2>
-  <p>Birthday, anniversary or any special occasion.</p>
-  <p>Tell us your idea and let's make it delicious!</p>
-  <a class="btn" href="#order">Create Your Custom Cake</a>
-</section>
-
-<section class="order-section" id="order">
-  <div class="section-title">
-    <div class="eyebrow">LET'S MAKE IT SWEET</div>
-    <h2>Place Your Order</h2>
-    <p>Fill in your details. Your order will open in WhatsApp.</p>
-  </div>
-
-  <form class="order-form" id="cakeOrder">
-
-    <label for="customer">Your Name *</label>
-    <input id="customer" type="text" placeholder="Enter your name" required>
-
-    <label for="phone">Your Phone Number *</label>
-    <input id="phone" type="tel" placeholder="Enter your mobile number"
-      pattern="[0-9]{10}" maxlength="10" required>
-
-    <label for="cake">Choose Your Cake *</label>
-    <select id="cake" required>
-      <option value="">Select a cake</option>
-      <option>Chocolate Dream</option>
-      <option>Classic Vanilla</option>
-      <option>Strawberry Bliss</option>
-      <option>Celebration Cake</option>
-      <option>Custom Cake</option>
-    </select>
-
-    <label for="weight">Cake Weight *</label>
-    <select id="weight" required>
-      <option value="">Select weight</option>
-      <option>500 grams</option>
-      <option>1 kg</option>
-      <option>1.5 kg</option>
-      <option>2 kg</option>
-      <option>3 kg</option>
-      <option>Other / Discuss</option>
-    </select>
-
-    <label for="date">Required Date *</label>
-    <input id="date" type="date" required>
-
-    <label for="message">Special Instructions / Cake Design</label>
-    <textarea id="message" placeholder="Write your flavour, design, message on cake or other requirements..."></textarea>
-
-    <button type="submit" class="btn">
-      Send Order on WhatsApp
-    </button>
-
+    <div class="summary"><div class="sumrow"><span>Cake amount</span><strong id="cakePrice">₹0</strong></div><div class="sumrow"><span>Birthday candle</span><strong id="candlePrice">₹0</strong></div><div class="sumrow"><span>Birthday tag</span><strong id="tagPrice">₹0</strong></div><div class="sumrow"><span>Other decorations</span><strong>To be confirmed</strong></div><div class="sumrow total"><span>Estimated total</span><strong id="totalPrice">₹0</strong></div></div>
+    <button class="submit" type="submit">Send order on WhatsApp</button>
+    <p class="hint">Your order is not confirmed until we reply on WhatsApp. Delivery/pickup and any extra charges will be confirmed with you.</p>
   </form>
-</section>
-
-<section class="contact" id="contact">
-  <h2>Visit Layers of Goodness 🍰</h2>
-  <p>Borigumma, Koraput, Odisha</p>
-  <p>Shop Pickup Available</p>
-  <p>WhatsApp: <strong>9348769669</strong></p>
-  <a class="btn" href="https://wa.me/919348769669">Chat With Us</a>
-</section>
+</section></div>
+<section class="contact" id="contact"><div class="kicker" style="color:#d9a994">We would love to hear from you</div><h2 style="font:38px Georgia,serif">Let's make something sweet.</h2><p>Layers of Goodness<br>Borigumma, Koraput, Odisha<br>WhatsApp: 9348769669</p><a class="button" href="https://wa.me/919348769669" target="_blank" rel="noopener">Chat with us</a></section>
 </main>
+<footer>© <span id="year"></span> Layers of Goodness · Baked with a little extra joy</footer>
+<a class="wa-float" href="https://wa.me/919348769669" target="_blank" rel="noopener">WhatsApp us</a>
 
-<footer>
-  <h2>🍰 Layers of Goodness</h2>
-  <p>Baked with a little extra joy.</p>
-  <p>© <span id="year"></span> Layers of Goodness. All rights reserved.</p>
-</footer>
-
-<a class="whatsapp-float"
-   href="https://wa.me/919348769669"
-   target="_blank" rel="noopener">
-   WhatsApp Us
-</a>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+/* SET THESE TWO VALUES after creating your Supabase project. */
+const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const WA = "919348769669";
+const fmt = n => "₹" + Number(n || 0).toLocaleString("en-IN");
+let supabaseClient = null, products = [], selectedProduct = null;
 
-function chooseCake(name) {
-  document.getElementById("cake").value = name;
-  document.getElementById("order").scrollIntoView({
-    behavior: "smooth"
-  });
+const categoryEl = document.getElementById("category");
+const productEl = document.getElementById("cake");
+const qtyEl = document.getElementById("quantity");
+const menuGrid = document.getElementById("priceGrid");
+const specialGrid = document.getElementById("specialGrid");
+
+function showSetupMessage(message) {
+  document.getElementById("menuStatus").textContent = message;
 }
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function renderPublicMenu() {
+  const categories = [...new Set(products.map(p => p.category))];
+  showSetupMessage(products.length ? "Browse our available products and prices." : "Our menu is being updated. Please message us on WhatsApp.");
+  menuGrid.innerHTML = products.filter(p => p.category !== "Bento & Mini Cakes").map(p =>
+    `<div class="price-item"><span>${escapeHtml(p.name)}${p.variant ? " · " + escapeHtml(p.variant) : ""}</span><strong>${fmt(p.price)}</strong></div>`
+  ).join("");
+  specialGrid.innerHTML = products.filter(p => p.category === "Bento & Mini Cakes").map(p =>
+    `<div class="special"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.description || "")}</p><strong>${fmt(p.price)}</strong></div>`
+  ).join("");
+  categoryEl.innerHTML = '<option value="">Choose category</option>' +
+    categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+}
+function refreshProductOptions() {
+  const category = categoryEl.value;
+  const list = products.filter(p => p.category === category);
+  productEl.innerHTML = '<option value="">Select product</option>' + list.map(p =>
+    `<option value="${p.id}">${escapeHtml(p.name)}${p.variant ? " — " + escapeHtml(p.variant) : ""} (${fmt(p.price)})</option>`
+  ).join("");
+  productEl.disabled = !list.length;
+  selectedProduct = null;
+  updateTotal();
+}
+function updateTotal() {
+  const quantity = Math.max(1, Number(qtyEl.value) || 1);
+  const base = (selectedProduct ? Number(selectedProduct.price) : 0) * quantity;
+  const candle = document.getElementById("candle").checked ? 20 : 0;
+  const tag = document.getElementById("tag").checked ? 30 : 0;
+  document.getElementById("cakePrice").textContent = fmt(base);
+  document.getElementById("candlePrice").textContent = fmt(candle);
+  document.getElementById("tagPrice").textContent = fmt(tag);
+  document.getElementById("totalPrice").textContent = fmt(base + candle + tag);
+  return {base, candle, tag, total: base + candle + tag};
+}
+categoryEl.addEventListener("change", refreshProductOptions);
+productEl.addEventListener("change", () => {
+  selectedProduct = products.find(p => p.id === productEl.value) || null;
+  updateTotal();
+});
+[qtyEl, document.getElementById("candle"), document.getElementById("tag")].forEach(el => el.addEventListener("input", updateTotal));
+document.getElementById("year").textContent = new Date().getFullYear();
+const dateEl = document.getElementById("date");
+const now = new Date();
+dateEl.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 
-const dateInput = document.getElementById("date");
-const today = new Date();
-const localToday = new Date(
-  today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().split("T")[0];
-
-dateInput.min = localToday;
-
-document.getElementById("cakeOrder").addEventListener("submit", function(e) {
+document.getElementById("cakeOrder").addEventListener("submit", e => {
   e.preventDefault();
-
+  if (!selectedProduct) { alert("Please select a product."); return; }
+  const total = updateTotal();
   const name = document.getElementById("customer").value.trim();
   const phone = document.getElementById("phone").value.trim();
-  const cake = document.getElementById("cake").value;
-  const weight = document.getElementById("weight").value;
-  const date = document.getElementById("date").value;
+  const decoration = document.getElementById("decoration").value.trim();
   const message = document.getElementById("message").value.trim();
-
-  const orderMessage =
-`🎂 NEW CAKE ORDER
-Layers of Goodness
-
-Customer Name: ${name}
-Customer Phone: ${phone}
-Cake: ${cake}
-Weight: ${weight}
-Required Date: ${date}
-Special Instructions: ${message || "None"}
-
-Please confirm availability and final price.`;
-
-  const whatsappURL =
-    "https://wa.me/919348769669?text=" +
-    encodeURIComponent(orderMessage);
-
-  window.open(whatsappURL, "_blank");
+  const quantity = Math.max(1, Number(qtyEl.value) || 1);
+  const order = `🍰 NEW ORDER — LAYERS OF GOODNESS\n\nCustomer: ${name}\nPhone: ${phone}\nCategory: ${selectedProduct.category}\nProduct: ${selectedProduct.name}\nVariant: ${selectedProduct.variant || "Standard"}\nQuantity: ${quantity}\nRequired date: ${dateEl.value}\n\nProduct amount: ${fmt(total.base)}\nBirthday candle: ${fmt(total.candle)}\nBirthday tag: ${fmt(total.tag)}\nESTIMATED TOTAL: ${fmt(total.total)}\n\nOther decoration request: ${decoration || "None"}\nDecoration charges: To be confirmed\nCake message / instructions: ${message || "None"}\n\nPlease confirm availability, pickup/delivery and final amount. Thank you!`;
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(order), "_blank", "noopener");
 });
-</script>
 
+async function loadProducts() {
+  if (SUPABASE_URL.startsWith("PASTE_") || SUPABASE_ANON_KEY.startsWith("PASTE_")) {
+    showSetupMessage("Website menu connection is not configured yet. Please contact us on WhatsApp.");
+    return;
+  }
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const {data, error} = await supabaseClient.from("products").select("*").eq("is_available", true).order("category").order("name");
+  if (error) {
+    console.error(error);
+    showSetupMessage("Menu is temporarily unavailable. Please contact us on WhatsApp.");
+    return;
+  }
+  products = data || [];
+  renderPublicMenu();
+}
+loadProducts();
+</script>
 </body>
 </html>
